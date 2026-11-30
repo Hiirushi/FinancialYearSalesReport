@@ -52,3 +52,59 @@ label {
         outline: none;
     }
 
+/* Grid row font */
+#outstandingInvoicesGrid .k-table-td {
+    font-size: 13px;
+    color: #333333;
+}
+
+/* Grid header font */
+#outstandingInvoicesGrid .k-grid-header th {
+    font-size: 13px;
+    font-weight: 500 !important;
+    color: #333333;
+}
+
+/* Grid footer font */
+#outstandingInvoicesGrid .k-footer-template td {
+    font-size: 13px;
+    color: #333333;
+}
+
+/* Pagination page numbers */
+#outstandingInvoicesGrid .k-pager-numbers .k-button {
+    color: black !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50%;
+}
+
+/* Selected page number */
+#outstandingInvoicesGrid .k-pager-numbers .k-selected {
+    background-color: #4682B4 !important;
+    color: white !important;
+    border-radius: 50% !important;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pagination hover */
+#outstandingInvoicesGrid .k-pager-numbers .k-button:hover {
+    color: #4682B4 !important;
+}
+
+#outstandingInvoicesGrid .k-footer-template td {
+    text-align: right;
+}
+
+/* Right-align numeric column headers and values */
+#outstandingInvoicesGrid th[data-field="Owed"],
+#outstandingInvoicesGrid td[role="gridcell"]:nth-child(8),
+#outstandingInvoicesGrid th[data-field="CurrentBalance"],
+#outstandingInvoicesGrid td[role="gridcell"]:nth-child(9) {
+    text-align: right !important;
+}

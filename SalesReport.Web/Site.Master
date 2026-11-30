@@ -14,6 +14,7 @@
 
     <webopt:bundlereference runat="server" path="~/Content/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link href="css/default-main.css" rel="stylesheet" />
     <link href="css/site.css" rel="stylesheet" />
     <link href="Content/Site.css" rel="stylesheet" />
 </head>
@@ -60,6 +61,15 @@
         </a>
     </li>
 
+    <li class="nav-item">
+    <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
+       runat="server"
+       href="~/OutstandingInvoices.aspx">
+        <i class="bi bi-receipt me-2"></i>
+        Outstanding Invoices
+    </a>
+</li>
+
 </ul>
 
 
@@ -84,6 +94,7 @@
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
 
-    <script src="js/jquery.min.js"></script>
+    <script src="js/kendo.all.min.js"></script>
+    <script src="js/telerik-license.js"></script>
 </body>
 </html>

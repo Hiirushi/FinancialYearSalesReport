@@ -152,6 +152,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Repositories\FinancialYearRepository.cs" />
+    <Compile Include="Repositories\OutstandingInvoiceRepository.cs" />
     <Compile Include="Repositories\PnLReportRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\ThreeYearSalesReportRepository.cs" />

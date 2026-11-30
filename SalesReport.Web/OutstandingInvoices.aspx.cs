@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 
 namespace SalesReport.Web
 {
-    public partial class SalesReport : System.Web.UI.Page
+    public partial class OutstandingInvoices : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
