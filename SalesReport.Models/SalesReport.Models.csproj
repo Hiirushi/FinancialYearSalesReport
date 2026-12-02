@@ -41,11 +41,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CustomerSalesGrossProfitModel.cs" />
     <Compile Include="FinancialYearModel.cs" />
     <Compile Include="OutstandingInvoice.cs" />
     <Compile Include="PnLReportModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SalesBySalesPersonModel.cs" />
+    <Compile Include="ThreeYearSalesBySalesPersonModel.cs" />
     <Compile Include="ThreeYearSalesReportModel.cs" />
+    <Compile Include="TopTenCustomerModel.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

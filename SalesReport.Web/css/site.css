@@ -1,5 +1,4 @@
-﻿
-body {
+﻿body {
     background-color: #f4f6f9;
 }
 
@@ -29,9 +28,10 @@ label {
     color: #344054;
 }
 
-#applyFilters {
-    width: 130px;
-}
+
+/* ==============================
+   Navigation Links
+================================= */
 
 .report-nav-link {
     color: #495057 !important;
@@ -42,69 +42,404 @@ label {
     transition: all 0.2s ease;
 }
 
-    .report-nav-link:hover {
+    .report-nav-link:hover,
+    .report-nav-link:focus {
         background-color: #B0C4DE;
         color: #212529 !important;
     }
 
     .report-nav-link:focus {
-        background-color: #B0C4DE;
         outline: none;
     }
 
-/* Grid row font */
-#outstandingInvoicesGrid .k-table-td {
-    font-size: 13px;
-    color: #333333;
+
+/* ==============================
+   Dashboard Filters
+================================= */
+
+.dashboard-filter-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
-/* Grid header font */
-#outstandingInvoicesGrid .k-grid-header th {
-    font-size: 13px;
-    font-weight: 500 !important;
-    color: #333333;
-}
+    .dashboard-filter-card .card-body {
+        padding: 20px;
+    }
 
-/* Grid footer font */
-#outstandingInvoicesGrid .k-footer-template td {
-    font-size: 13px;
-    color: #333333;
-}
+/* Use a grid to separate all three filter groups */
 
-/* Pagination page numbers */
-#outstandingInvoicesGrid .k-pager-numbers .k-button {
-    color: black !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 50%;
-}
-
-/* Selected page number */
-#outstandingInvoicesGrid .k-pager-numbers .k-selected {
-    background-color: #4682B4 !important;
-    color: white !important;
-    border-radius: 50% !important;
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    display: inline-flex;
-    align-items: center;
+.dashboard-filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
     justify-content: center;
+    align-items: center;
+    column-gap: 40px;
+    row-gap: 15px;
+    width: 100%;
+    margin: 0;
 }
 
-/* Pagination hover */
-#outstandingInvoicesGrid .k-pager-numbers .k-button:hover {
-    color: #4682B4 !important;
+    /* Label and dropdown stay together */
+
+    .dashboard-filter-row .filter-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+        .dashboard-filter-row .filter-item label {
+            display: inline-block;
+            margin: 0;
+            padding: 0;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Dropdown width */
+
+        .dashboard-filter-row .filter-item .k-dropdownlist,
+        .dashboard-filter-row .filter-item .k-picker,
+        .dashboard-filter-row .filter-item .k-dropdown {
+            width: 200px !important;
+            min-width: 200px;
+            max-width: 200px;
+            flex: 0 0 200px;
+            box-sizing: border-box;
+        }
+
+/* Responsive filters */
+
+@media (max-width: 1000px) {
+    .dashboard-filter-row {
+        grid-template-columns: max-content;
+        justify-content: center;
+        row-gap: 18px;
+    }
 }
 
-#outstandingInvoicesGrid .k-footer-template td {
-    text-align: right;
+
+/* ==============================
+   Dashboard Section Headers
+================================= */
+
+.dashboard-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
-/* Right-align numeric column headers and values */
-#outstandingInvoicesGrid th[data-field="Owed"],
-#outstandingInvoicesGrid td[role="gridcell"]:nth-child(8),
-#outstandingInvoicesGrid th[data-field="CurrentBalance"],
-#outstandingInvoicesGrid td[role="gridcell"]:nth-child(9) {
-    text-align: right !important;
+    .dashboard-section-header h4 {
+        margin: 0;
+    }
+
+
+/* ==============================
+   Chart and Grid Toolbars
+================================= */
+
+.chart-toolbar,
+.grid-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+    .chart-toolbar button,
+    .grid-toolbar button {
+        background: transparent;
+        border: none;
+        color: #666666;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 4px 6px;
+        line-height: 1;
+        transition: color 0.2s ease;
+    }
+
+        .chart-toolbar button:hover,
+        .grid-toolbar button:hover {
+            color: #17365D;
+        }
+
+
+/* ==============================
+   Settings Panels
+================================= */
+
+.chart-settings-panel,
+.grid-settings-panel {
+    display: none;
+    position: absolute;
+    top: 35px;
+    right: 0;
+    z-index: 100;
+    width: 210px;
+    padding: 14px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+    .chart-settings-panel label,
+    .grid-settings-panel label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+
+/* ==============================
+   Dashboard Charts
+================================= */
+
+.chart-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-chart {
+    width: 100%;
+    height: 400px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-chart {
+        min-width: 600px;
+        height: 350px;
+    }
+}
+
+
+/* ==============================
+   Top Ten Customers Grid
+================================= */
+
+#topTenCustomersGrid {
+    width: 100%;
+    margin-top: 20px;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+    #topTenCustomersGrid .k-grid,
+    #topTenCustomersGrid .k-grid-header,
+    #topTenCustomersGrid .k-grid-content,
+    #topTenCustomersGrid .k-table,
+    #topTenCustomersGrid th,
+    #topTenCustomersGrid td {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Grid Header */
+
+    #topTenCustomersGrid .k-grid-header {
+        background-color: #ffffff;
+    }
+
+        #topTenCustomersGrid .k-grid-header th {
+            font-weight: bold;
+            color: #222222;
+            background-color: #ffffff;
+        }
+
+    /* Hide Customer Name Header */
+
+    #topTenCustomersGrid th[data-field="CustomerName"] {
+        visibility: hidden;
+    }
+
+    /* Grid Rows */
+
+    #topTenCustomersGrid .k-table-row:nth-child(even) {
+        background-color: #f5f5f5;
+    }
+
+    #topTenCustomersGrid .k-table-row:nth-child(odd) {
+        background-color: #ffffff;
+    }
+
+    #topTenCustomersGrid .k-table-td {
+        vertical-align: middle;
+        padding: 8px;
+    }
+
+    /* Customer Names */
+
+    #topTenCustomersGrid .k-grid-content td:first-child,
+    #topTenCustomersGrid tbody td:first-child {
+        font-weight: 600;
+    }
+
+    /* Grid Title */
+
+    #topTenCustomersGrid .k-grid-toolbar {
+        display: flex;
+        justify-content: center;
+        background-color: transparent;
+        border: none;
+    }
+
+.dashboard-grid-title {
+    width: 100%;
+    text-align: center;
+    color: #5c5c5c;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+
+/* ==============================
+   Data Bars
+================================= */
+
+.bar-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.bar-track {
+    width: 65%;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.dashboard-data-bar {
+    height: 26px;
+    min-width: 0;
+    flex-shrink: 0;
+    border-radius: 0;
+}
+
+/* Sales */
+
+.sales-bar {
+    background-color: #2fa34a;
+}
+
+/* Gross Profit */
+
+.profit-bar {
+    background-color: #2e9fd8;
+}
+
+/* Gross Profit Percentage */
+
+.percentage-bar {
+    background-color: #ff6900;
+}
+
+/* Data Bar Values */
+
+.bar-value {
+    white-space: nowrap;
+    font-size: 13px;
+    color: #222222;
+}
+
+
+/* ==============================
+   Outstanding Invoices Grid
+================================= */
+
+#outstandingInvoicesGrid {
+    width: 100%;
+}
+
+    #outstandingInvoicesGrid .k-table-td,
+    #outstandingInvoicesGrid .k-footer-template td {
+        font-size: 13px;
+        color: #333333;
+    }
+
+    #outstandingInvoicesGrid .k-grid-header th {
+        font-size: 13px;
+        font-weight: 500 !important;
+        color: #333333;
+    }
+
+    #outstandingInvoicesGrid .k-grid-content {
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+
+    /* Numeric Columns */
+
+    #outstandingInvoicesGrid th[data-field="Owed"],
+    #outstandingInvoicesGrid th[data-field="CurrentBalance"],
+    #outstandingInvoicesGrid td[role="gridcell"]:nth-child(8),
+    #outstandingInvoicesGrid td[role="gridcell"]:nth-child(9) {
+        text-align: right !important;
+    }
+
+    #outstandingInvoicesGrid .k-footer-template td {
+        text-align: right;
+    }
+
+    /* Pager */
+
+    #outstandingInvoicesGrid .k-pager-numbers .k-button {
+        color: black !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 50%;
+    }
+
+    #outstandingInvoicesGrid .k-pager-numbers .k-selected {
+        background-color: #4682B4 !important;
+        color: white !important;
+        border-radius: 50% !important;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #outstandingInvoicesGrid .k-pager-numbers .k-button:hover {
+        color: #4682B4 !important;
+    }
+
+
+/* ==============================
+   Responsive Layout
+================================= */
+
+@media (max-width: 576px) {
+    .dashboard-section-header {
+        flex-wrap: wrap;
+    }
+
+        .dashboard-section-header h4 {
+            font-size: 17px;
+        }
+
+    .chart-toolbar,
+    .grid-toolbar {
+        margin-left: auto;
+    }
 }

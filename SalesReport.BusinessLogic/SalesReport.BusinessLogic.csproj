@@ -41,11 +41,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Services\CustomerSalesGrossProfitService.cs" />
     <Compile Include="Services\FinancialYearService.cs" />
     <Compile Include="Services\OutstandingInvoiceService.cs" />
+    <Compile Include="Services\SalesBySalesPersonService.cs" />
+    <Compile Include="Services\ThreeYearSalesBySalesPersonService.cs" />
     <Compile Include="Services\ThreeYearSalesService.cs" />
     <Compile Include="Services\PnLReportService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\TopTenCustomerService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SalesReport.DataAccess\SalesReport.DataAccess.csproj">

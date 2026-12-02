@@ -262,8 +262,10 @@
     <Content Include="css\site.css" />
     <Content Include="js\outstanding-invoices.js" />
     <Content Include="js\kendo.all.min.js" />
+    <Content Include="js\SalesDashboard.js" />
     <Content Include="js\telerik-license.js" />
     <Content Include="OutstandingInvoices.aspx" />
+    <Content Include="SalesDashboard.aspx" />
     <Content Include="WebServices\FinancialYearSoapService.asmx" />
     <Content Include="js\jquery.min.js" />
     <Content Include="Default.aspx" />
@@ -364,7 +366,11 @@
     <Compile Include="Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controllers\CustomerSalesGrossProfitController.cs" />
     <Compile Include="Controllers\OutstandingInvoicesController.cs" />
+    <Compile Include="Controllers\SalesBySalesPersonController.cs" />
+    <Compile Include="Controllers\ThreeYearSalesBySalesPersonController.cs" />
+    <Compile Include="Controllers\TopTenCustomerController.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -378,6 +384,13 @@
     </Compile>
     <Compile Include="OutstandingInvoices.aspx.designer.cs">
       <DependentUpon>OutstandingInvoices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SalesDashboard.aspx.cs">
+      <DependentUpon>SalesDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SalesDashboard.aspx.designer.cs">
+      <DependentUpon>SalesDashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebServices\FinancialYearSoapService.asmx.cs">
       <DependentUpon>FinancialYearSoapService.asmx</DependentUpon>

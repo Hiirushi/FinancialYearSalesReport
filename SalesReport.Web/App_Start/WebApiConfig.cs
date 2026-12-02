@@ -1,6 +1,4 @@
-﻿
-
-using System.Web.Http;
+﻿using System.Web.Http;
 
 namespace SalesReport.Web
 {
@@ -14,7 +12,7 @@ namespace SalesReport.Web
                 name: "DefaultApi",
                 routeTemplate: "api/{controller}/{id}",
                 defaults: new { id = RouteParameter.Optional }
-                );
+            );
         }
     }
 }

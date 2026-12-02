@@ -151,11 +151,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Repositories\CustomerSalesGrossProfitRepository.cs" />
     <Compile Include="Repositories\FinancialYearRepository.cs" />
     <Compile Include="Repositories\OutstandingInvoiceRepository.cs" />
     <Compile Include="Repositories\PnLReportRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\SalesBySalesPersonRepository.cs" />
+    <Compile Include="Repositories\ThreeYearSalesBySalesPersonRepository.cs" />
     <Compile Include="Repositories\ThreeYearSalesReportRepository.cs" />
+    <Compile Include="Repositories\TopTenCustomerRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SalesReport.Models\SalesReport.Models.csproj">

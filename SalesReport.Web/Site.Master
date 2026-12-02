@@ -12,11 +12,13 @@
         <%: Scripts.Render("~/bundles/modernizr") %>
     </asp:PlaceHolder>
 
-    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <webopt:BundleReference runat="server" Path="~/Content/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
     <link href="css/default-main.css" rel="stylesheet" />
     <link href="css/site.css" rel="stylesheet" />
     <link href="Content/Site.css" rel="stylesheet" />
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 </head>
 <body>
     <form runat="server">
@@ -40,38 +42,46 @@
         </asp:ScriptManager>
 
 
-        
-<ul class="navbar-nav flex-row align-items-center gap-2 ms-auto">
 
-    <li class="nav-item">
-        <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-           runat="server"
-           href="~/Default.aspx">
-            <i class="bi bi-bar-chart-line me-2"></i>
-            Three Year Sales Comparison
-        </a>
-    </li>
+        <ul class="navbar-nav flex-row align-items-center gap-2 ms-auto">
 
-    <li class="nav-item">
-        <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-           runat="server"
-           href="~/PnLReport.aspx">
-            <i class="bi bi-graph-up-arrow me-2"></i>
-            P&amp;L 12 Months Report
-        </a>
-    </li>
+            <li class="nav-item">
+                <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
+                    runat="server"
+                    href="~/Default.aspx">
+                    <i class="bi bi-bar-chart-line me-2"></i>
+                    Three Year Sales Comparison
+                </a>
+            </li>
 
-    <li class="nav-item">
-    <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-       runat="server"
-       href="~/OutstandingInvoices.aspx">
-        <i class="bi bi-receipt me-2"></i>
-        Outstanding Invoices
+            <li class="nav-item">
+                <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
+                    runat="server"
+                    href="~/PnLReport.aspx">
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+                    P&amp;L 12 Months Report
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
+                    runat="server"
+                    href="~/OutstandingInvoices.aspx">
+                    <i class="bi bi-receipt me-2"></i>
+                    Outstanding Invoices
     </a>
-</li>
+            </li>
 
-</ul>
+            <li class="nav-item">
+                <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
+                    runat="server"
+                    href="~/SalesDashboard.aspx">
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    Sales Analytics Dashboard
+    </a>
+            </li>
 
+        </ul>
 
         <div class="container body-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
@@ -94,6 +104,7 @@
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
 
+    <script src="https://unpkg.com/pako/dist/pako_deflate.min.js"></script>
     <script src="js/kendo.all.min.js"></script>
     <script src="js/telerik-license.js"></script>
 </body>
