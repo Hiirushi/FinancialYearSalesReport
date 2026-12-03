@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="TestDB" EntityNamespace="SalesReport.DataAccess" ContextNamespace="SalesReport.DataAccess" Class="SalesReportDataDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=DESKTOP-SNNU8IV\SQLEXPRESS;Initial Catalog=TestDB;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="SalesReport.DataAccess.Properties.Settings" SettingsPropertyName="TestDBConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="dbo.usp_GetCustomerSalesGrossProfit" Method="usp_GetCustomerSalesGrossProfit">
+    <Parameter Name="FinancialYear" Parameter="financialYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FinancialMonth" Parameter="financialMonth" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SelectionType" Parameter="selectionType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="usp_GetCustomerSalesGrossProfitResult">
+      <Column Name="SalesPerson" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Sales" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="GrossProfit" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="GrossProfitPercentage" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetSalesBySalesPerson" Method="usp_GetSalesBySalesPerson">
+    <Parameter Name="FinancialYear" Parameter="financialYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FinancialMonth" Parameter="financialMonth" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SelectionType" Parameter="selectionType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="usp_GetSalesBySalesPersonResult">
+      <Column Name="SalesPerson" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Sales" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="SalesPercentage" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetThreeYearSalesBySalesPerson" Method="usp_GetThreeYearSalesBySalesPerson">
+    <Parameter Name="FinancialYear" Parameter="financialYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FinancialMonth" Parameter="financialMonth" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SelectionType" Parameter="selectionType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="usp_GetThreeYearSalesBySalesPersonResult">
+      <Column Name="SalesPerson" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SalesYear1" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="SalesYear2" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="SalesYear3" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetTopTenCustomers" Method="usp_GetTopTenCustomers">
+    <Parameter Name="FinancialYear" Parameter="financialYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FinancialMonth" Parameter="financialMonth" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SelectionType" Parameter="selectionType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="usp_GetTopTenCustomersResult">
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Sales" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="GrossProfit" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="GrossProfitPercentage" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

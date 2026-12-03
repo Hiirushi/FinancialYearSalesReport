@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+﻿
+using System.Collections.Generic;
 using System.Configuration;
-using System.Data;
-using Microsoft.Data.SqlClient;
+using System.Linq;
 using SalesReport.Models;
 
 namespace SalesReport.DataAccess.Repositories
@@ -16,35 +16,21 @@ namespace SalesReport.DataAccess.Repositories
             int financialMonth,
             string selectionType)
         {
-            var result = new List<TopTenCustomerModel>();
-
-            using (var connection = new SqlConnection(connectionString))
-            using (var command = new SqlCommand("usp_GetTopTenCustomers", connection))
+            using (var db = new SalesReportDataDataContext(connectionString))
             {
-                command.CommandType = CommandType.StoredProcedure;
+                var result = db.usp_GetTopTenCustomers(
+                    financialYear,
+                    financialMonth,
+                    selectionType);
 
-                command.Parameters.AddWithValue("@FinancialYear", financialYear);
-                command.Parameters.AddWithValue("@FinancialMonth", financialMonth);
-                command.Parameters.AddWithValue("@SelectionType", selectionType);
-
-                connection.Open();
-
-                using (var reader = command.ExecuteReader())
+                return result.Select(x => new TopTenCustomerModel
                 {
-                    while (reader.Read())
-                    {
-                        result.Add(new TopTenCustomerModel
-                        {
-                            CustomerName = reader["CustomerName"].ToString(),
-                            Sales = (decimal)reader["Sales"],
-                            GrossProfit = (decimal)reader["GrossProfit"],
-                            GrossProfitPercentage = (decimal)reader["GrossProfitPercentage"]
-                        });
-                    }
-                }
+                    CustomerName = x.CustomerName,
+                    Sales = x.Sales ?? 0,
+                    GrossProfit = x.GrossProfit ?? 0,
+                    GrossProfitPercentage = x.GrossProfitPercentage ?? 0
+                }).ToList();
             }
-
-            return result;
         }
     }
 }

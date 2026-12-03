@@ -1,8 +1,7 @@
 ﻿
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data;
-using Microsoft.Data.SqlClient;
+using System.Linq;
 using SalesReport.Models;
 
 namespace SalesReport.DataAccess.Repositories
@@ -17,34 +16,20 @@ namespace SalesReport.DataAccess.Repositories
             int financialMonth,
             string selectionType)
         {
-            var result = new List<SalesBySalesPersonModel>();
-
-            using (var connection = new SqlConnection(connectionString))
-            using (var command = new SqlCommand("usp_GetSalesBySalesPerson", connection))
+            using (var db = new SalesReportDataDataContext(connectionString))
             {
-                command.CommandType = CommandType.StoredProcedure;
+                var result = db.usp_GetSalesBySalesPerson(
+                    financialYear,
+                    financialMonth,
+                    selectionType);
 
-                command.Parameters.AddWithValue("@FinancialYear", financialYear);
-                command.Parameters.AddWithValue("@FinancialMonth", financialMonth);
-                command.Parameters.AddWithValue("@SelectionType", selectionType);
-
-                connection.Open();
-
-                using (var reader = command.ExecuteReader())
+                return result.Select(x => new SalesBySalesPersonModel
                 {
-                    while (reader.Read())
-                    {
-                        result.Add(new SalesBySalesPersonModel
-                        {
-                            SalesPerson = reader["SalesPerson"].ToString(),
-                            Sales = (decimal)reader["Sales"],
-                            SalesPercentage = (decimal)reader["SalesPercentage"]
-                        });
-                    }
-                }
+                    SalesPerson = x.SalesPerson,
+                    Sales = x.Sales ?? 0,
+                    SalesPercentage = x.SalesPercentage ?? 0
+                }).ToList();
             }
-
-            return result;
         }
     }
 }
