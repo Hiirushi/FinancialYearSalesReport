@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountMappingModel.cs" />
     <Compile Include="CustomerSalesGrossProfitModel.cs" />
     <Compile Include="FinancialYearModel.cs" />
     <Compile Include="OutstandingInvoice.cs" />

@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Services\AccountMappingService.cs" />
     <Compile Include="Services\CustomerSalesGrossProfitService.cs" />
     <Compile Include="Services\FinancialYearService.cs" />
     <Compile Include="Services\OutstandingInvoiceService.cs" />

@@ -89,6 +89,13 @@ namespace SalesReport.DataAccess
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), financialYear, financialMonth, selectionType);
 			return ((ISingleResult<usp_GetTopTenCustomersResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_GetAccountMappingRecords")]
+		public ISingleResult<usp_GetAccountMappingRecordsResult> usp_GetAccountMappingRecords([global::System.Data.Linq.Mapping.ParameterAttribute(Name="FinancialYear", DbType="Int")] System.Nullable<int> financialYear)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), financialYear);
+			return ((ISingleResult<usp_GetAccountMappingRecordsResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class usp_GetCustomerSalesGrossProfitResult
@@ -388,6 +395,158 @@ namespace SalesReport.DataAccess
 				if ((this._GrossProfitPercentage != value))
 				{
 					this._GrossProfitPercentage = value;
+				}
+			}
+		}
+	}
+	
+	public partial class usp_GetAccountMappingRecordsResult
+	{
+		
+		private int _HeaderID;
+		
+		private string _ReportKey;
+		
+		private int _DetailID;
+		
+		private System.Nullable<int> _ParentID;
+		
+		private int _DisplayParentID;
+		
+		private string _AccountNumber;
+		
+		private string _AccountName;
+		
+		private System.Nullable<int> _DisplayOrder;
+		
+		public usp_GetAccountMappingRecordsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HeaderID", DbType="Int NOT NULL")]
+		public int HeaderID
+		{
+			get
+			{
+				return this._HeaderID;
+			}
+			set
+			{
+				if ((this._HeaderID != value))
+				{
+					this._HeaderID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReportKey", DbType="NVarChar(5) NOT NULL", CanBeNull=false)]
+		public string ReportKey
+		{
+			get
+			{
+				return this._ReportKey;
+			}
+			set
+			{
+				if ((this._ReportKey != value))
+				{
+					this._ReportKey = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DetailID", DbType="Int NOT NULL")]
+		public int DetailID
+		{
+			get
+			{
+				return this._DetailID;
+			}
+			set
+			{
+				if ((this._DetailID != value))
+				{
+					this._DetailID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ParentID", DbType="Int")]
+		public System.Nullable<int> ParentID
+		{
+			get
+			{
+				return this._ParentID;
+			}
+			set
+			{
+				if ((this._ParentID != value))
+				{
+					this._ParentID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DisplayParentID", DbType="Int NOT NULL")]
+		public int DisplayParentID
+		{
+			get
+			{
+				return this._DisplayParentID;
+			}
+			set
+			{
+				if ((this._DisplayParentID != value))
+				{
+					this._DisplayParentID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountNumber", DbType="NVarChar(50)")]
+		public string AccountNumber
+		{
+			get
+			{
+				return this._AccountNumber;
+			}
+			set
+			{
+				if ((this._AccountNumber != value))
+				{
+					this._AccountNumber = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountName", DbType="NVarChar(100)")]
+		public string AccountName
+		{
+			get
+			{
+				return this._AccountName;
+			}
+			set
+			{
+				if ((this._AccountName != value))
+				{
+					this._AccountName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DisplayOrder", DbType="Int")]
+		public System.Nullable<int> DisplayOrder
+		{
+			get
+			{
+				return this._DisplayOrder;
+			}
+			set
+			{
+				if ((this._DisplayOrder != value))
+				{
+					this._DisplayOrder = value;
 				}
 			}
 		}

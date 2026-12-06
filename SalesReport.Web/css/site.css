@@ -52,6 +52,12 @@ label {
         outline: none;
     }
 
+    .report-nav-link.active {
+        background-color: #B0C4DE;
+        color: #212529 !important;
+        font-weight: 600;
+    }
+
 
 /* ==============================
    Dashboard Filters

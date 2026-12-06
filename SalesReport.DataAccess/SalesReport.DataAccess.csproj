@@ -157,6 +157,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="Repositories\AccountMappingRepository.cs" />
     <Compile Include="Repositories\CustomerSalesGrossProfitRepository.cs" />
     <Compile Include="Repositories\FinancialYearRepository.cs" />
     <Compile Include="Repositories\OutstandingInvoiceRepository.cs" />
@@ -166,6 +167,9 @@
     <Compile Include="Repositories\ThreeYearSalesBySalesPersonRepository.cs" />
     <Compile Include="Repositories\ThreeYearSalesReportRepository.cs" />
     <Compile Include="Repositories\TopTenCustomerRepository.cs" />
+    <Compile Include="SalesReportData.cs">
+      <DependentUpon>SalesReportData.dbml</DependentUpon>
+    </Compile>
     <Compile Include="SalesReportData.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

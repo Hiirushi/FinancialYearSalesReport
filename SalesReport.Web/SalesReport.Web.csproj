@@ -239,6 +239,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="AccountMapping.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -258,6 +259,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="css\default-main.css" />
     <Content Include="css\site.css" />
+    <Content Include="js\account-mapping.js" />
     <Content Include="js\outstanding-invoices.js" />
     <Content Include="js\kendo.all.min.js" />
     <Content Include="js\SalesDashboard.js" />
@@ -347,9 +349,17 @@
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountMapping.aspx.cs">
+      <DependentUpon>AccountMapping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccountMapping.aspx.designer.cs">
+      <DependentUpon>AccountMapping.aspx</DependentUpon>
+    </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AccountMappingController.cs" />
     <Compile Include="Controllers\CustomerSalesGrossProfitController.cs" />
     <Compile Include="Controllers\OutstandingInvoicesController.cs" />
     <Compile Include="Controllers\SalesBySalesPersonController.cs" />

@@ -1,4 +1,5 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="SalesReport.Web.SiteMaster" %>
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="SalesReport.Web.SiteMaster" %>
 
 <!DOCTYPE html>
 
@@ -17,15 +18,17 @@
     <link href="css/default-main.css" rel="stylesheet" />
     <link href="css/site.css" rel="stylesheet" />
     <link href="Content/Site.css" rel="stylesheet" />
+
     <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 </head>
+
 <body>
     <form runat="server">
+
         <asp:ScriptManager runat="server">
             <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
+                <%-- Framework Scripts --%>
                 <asp:ScriptReference Name="MsAjaxBundle" />
                 <asp:ScriptReference Name="jquery" />
                 <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
@@ -37,18 +40,16 @@
                 <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
                 <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
                 <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
             </Scripts>
         </asp:ScriptManager>
 
-
-
+        <!-- Navigation -->
         <ul class="navbar-nav flex-row align-items-center gap-2 ms-auto">
 
             <li class="nav-item">
                 <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-                    runat="server"
-                    href="~/Default.aspx">
+                   runat="server"
+                   href="~/Default.aspx">
                     <i class="bi bi-bar-chart-line me-2"></i>
                     Three Year Sales Comparison
                 </a>
@@ -56,8 +57,8 @@
 
             <li class="nav-item">
                 <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-                    runat="server"
-                    href="~/PnLReport.aspx">
+                   runat="server"
+                   href="~/PnLReport.aspx">
                     <i class="bi bi-graph-up-arrow me-2"></i>
                     P&amp;L 12 Months Report
                 </a>
@@ -65,29 +66,43 @@
 
             <li class="nav-item">
                 <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-                    runat="server"
-                    href="~/OutstandingInvoices.aspx">
+                   runat="server"
+                   href="~/OutstandingInvoices.aspx">
                     <i class="bi bi-receipt me-2"></i>
                     Outstanding Invoices
-    </a>
+                </a>
             </li>
 
             <li class="nav-item">
                 <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
-                    runat="server"
-                    href="~/SalesDashboard.aspx">
+                   runat="server"
+                   href="~/SalesDashboard.aspx">
                     <i class="bi bi-speedometer2 me-2"></i>
                     Sales Analytics Dashboard
-    </a>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link px-3 py-2 rounded-2 report-nav-link"
+                   runat="server"
+                   href="~/AccountMapping.aspx">
+                    <i class="bi bi-diagram-3 me-2"></i>
+                    Account Mapping
+                </a>
             </li>
 
         </ul>
 
+        <!-- Main Content -->
         <div class="container body-content">
+
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
+
             <hr />
+
             <footer class="app-footer">
+
                 <div class="footer-content">
                     <span>Sales Analytics</span>
                     <span>Reporting Dashboard</span>
@@ -95,11 +110,14 @@
 
                 <div class="footer-bottom">
                     &copy; 2026 Sales Analytics. All rights reserved.
-   
                 </div>
+
             </footer>
+
         </div>
+
     </form>
+
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
@@ -107,5 +125,47 @@
     <script src="https://unpkg.com/pako/dist/pako_deflate.min.js"></script>
     <script src="js/kendo.all.min.js"></script>
     <script src="js/telerik-license.js"></script>
+
+    <!-- Highlight the current page's navigation link -->
+    <script>
+    $(document).ready(function () {
+
+        // Get the current page name
+        var currentPath = window.location.pathname;
+        var currentPage = currentPath.substring(
+            currentPath.lastIndexOf("/") + 1
+        ).toLowerCase();
+
+        // Check each navigation link
+        $(".report-nav-link").each(function () {
+
+            var link = this.getAttribute("href");
+
+            if (link === null || link === "") {
+                return;
+            }
+
+            // Remove query parameters
+            var queryIndex = link.indexOf("?");
+
+            if (queryIndex !== -1) {
+                link = link.substring(0, queryIndex);
+            }
+
+            // Get the linked page name
+            var linkPage = link.substring(
+                link.lastIndexOf("/") + 1
+            ).toLowerCase();
+
+            // Highlight the current page
+            if (linkPage === currentPage) {
+                $(this).addClass("active");
+            }
+
+        });
+
+    });
+</script>
+
 </body>
 </html>
