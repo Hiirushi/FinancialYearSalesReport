@@ -19,9 +19,7 @@
         },
 
         dataTextField: "DisplayText",
-
         checkboxes: true,
-
         loadOnDemand: false
 
     });

@@ -1,5 +1,4 @@
-﻿
-using SalesReport.Models;
+﻿using SalesReport.Models;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -17,15 +16,12 @@ namespace SalesReport.DataAccess.Repositories
                 .ConnectionString;
         }
 
-        public List<AccountMappingModel> GetAccountMappingRecords(
-    int? financialYear = null)
+        public List<AccountMappingModel> GetAccountMappingRecords()
         {
             using (SalesReportDataDataContext db =
                    new SalesReportDataDataContext(connectionString))
             {
-                var records = db.usp_GetAccountMappingRecords(
-                    financialYear
-                );
+                var records = db.usp_GetAccountMappingRecords();
 
                 return records.Select(x => new AccountMappingModel
                 {
@@ -41,6 +37,5 @@ namespace SalesReport.DataAccess.Repositories
                 }).ToList();
             }
         }
-
     }
 }

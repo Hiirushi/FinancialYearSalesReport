@@ -15,12 +15,9 @@ namespace SalesReport.Web.Controllers
 
         [HttpGet]
         [Route("")]
-        public IHttpActionResult GetAccountMappingRecords(
-            int? financialYear = null)
+        public IHttpActionResult GetAccountMappingRecords()
         {
-            var records = service.GetAccountMappingRecords(
-                financialYear
-            );
+            var records = service.GetAccountMappingRecords();
 
             return Ok(records);
         }

@@ -91,9 +91,9 @@ namespace SalesReport.DataAccess
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_GetAccountMappingRecords")]
-		public ISingleResult<usp_GetAccountMappingRecordsResult> usp_GetAccountMappingRecords([global::System.Data.Linq.Mapping.ParameterAttribute(Name="FinancialYear", DbType="Int")] System.Nullable<int> financialYear)
+		public ISingleResult<usp_GetAccountMappingRecordsResult> usp_GetAccountMappingRecords()
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), financialYear);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<usp_GetAccountMappingRecordsResult>)(result.ReturnValue));
 		}
 	}

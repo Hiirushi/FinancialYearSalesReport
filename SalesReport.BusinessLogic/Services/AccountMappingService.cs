@@ -1,4 +1,5 @@
-﻿using SalesReport.DataAccess.Repositories;
+﻿
+using SalesReport.DataAccess.Repositories;
 using SalesReport.Models;
 using System;
 using System.Collections.Generic;
@@ -15,12 +16,9 @@ namespace SalesReport.BusinessLogic.Services
             repository = new AccountMappingRepository();
         }
 
-        public List<AccountMappingModel> GetAccountMappingRecords(
-            int? financialYear = null)
+        public List<AccountMappingModel> GetAccountMappingRecords()
         {
-            var records = repository.GetAccountMappingRecords(
-                financialYear
-            );
+            var records = repository.GetAccountMappingRecords();
 
             // Initialize child collections for all accounts
             foreach (var account in records)
@@ -33,6 +31,7 @@ namespace SalesReport.BusinessLogic.Services
             // Group records by their account mapping header
             foreach (var headerGroup in records.GroupBy(x => x.HeaderID))
             {
+                //a dictionary of accounts
                 var accountDictionary = headerGroup.ToDictionary(
                     x => x.DetailID
                 );
@@ -61,16 +60,14 @@ namespace SalesReport.BusinessLogic.Services
         }
 
         // Sort accounts by DisplayOrder
-        // Accounts without parents are displayed at the end
         private void SortAccounts(List<AccountMappingModel> accounts)
         {
             accounts.Sort((a, b) =>
             {
-                // Check whether each account has child accounts
+                // Accounts with children come first
                 bool aHasChildren = a.Items.Any();
                 bool bHasChildren = b.Items.Any();
 
-                // Accounts without children come last
                 int comparison = bHasChildren.CompareTo(aHasChildren);
 
                 if (comparison != 0)
@@ -82,7 +79,7 @@ namespace SalesReport.BusinessLogic.Services
                 return Nullable.Compare(a.DisplayOrder, b.DisplayOrder);
             });
 
-            // Sort child accounts recursively
+            // Sort child accounts recursively - sorting happens at every level
             foreach (var account in accounts)
             {
                 SortAccounts(account.Items);
